@@ -1,0 +1,17 @@
+# Dependency directories
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+venv/
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+dist/
+build/

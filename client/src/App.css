@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #06b6d4;
+}
+
+/* 1. RESET & ROOT SETUP (The Fix) */
+* {
+  box-sizing: border-box; /* Critical for responsive layouts */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.1) 0, transparent 50%);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  width: 100%; /* Force full width */
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 2. LAYOUT STRUCTURE */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.content-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px; /* Limits content width on huge screens */
+  margin: 0 auto;    /* Centers the container */
+  padding: 2rem 1.5rem;
+}
+
+/* 3. NAVBAR (Full Width) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 5%; /* 5% padding on sides */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; text-decoration: none; color: inherit; }
+.highlight { color: var(--primary); }
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-item { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.3s; }
+.nav-item:hover, .active-link { color: var(--primary); }
+
+.nav-cta {
+  background: var(--text-main); color: white; padding: 0.6rem 1.2rem;
+  border-radius: 6px; border: none; cursor: pointer; font-weight: 600;
+  transition: background 0.2s;
+}
+
+/* 4. RESPONSIVE PAGES */
+.hero-section { text-align: center; padding: 4rem 0; width: 100%; }
+
+.form-card {
+  background: white; padding: 2.5rem; border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); 
+  width: 100%; 
+  max-width: 600px; /* Keep forms readable width */
+  margin: 0 auto;   /* Center the form card */
+}
+
+.form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.form-group { flex: 1; min-width: 250px; margin-bottom: 1.5rem; }
+
+label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+input, textarea { width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+
+/* 5. DASHBOARD TABLES */
+.dashboard-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+.dashboard-table th, .dashboard-table td { padding: 1rem; text-align: left; }
+.dashboard-table th { background: #f1f5f9; }
+
+/* 6. UTILITIES */
+.btn-primary { background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: white; color: var(--text-main); padding: 1rem 2rem; border-radius: 8px; border: 1px solid #e2e8f0; font-weight: 600; cursor: pointer; }
+
+/* 7. MOBILE BREAKPOINT */
+@media (max-width: 768px) {
+  .nav-links { display: none; } /* Hide links on mobile for now */
+  .form-row { flex-direction: column; }
+  h1 { font-size: 2.5rem; }
+}
